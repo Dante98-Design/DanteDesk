@@ -313,13 +313,27 @@ jobs:
       - name: Replace engine with rustdesk custom flutter engine
         if: ${{ matrix.job.arch == 'x86_64' }}
         run: |
+          # DanteDesk: localizar Flutter aunque no haya quedado en el PATH
+          $flutterRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          if (-not $flutterRoot -or -not (Test-Path "$flutterRoot\bin\flutter.bat")) {
+            $found = Get-ChildItem -Path "C:\hostedtoolcache\windows\flutter","D:\hostedtoolcache\windows\flutter","$env:RUNNER_TOOL_CACHE\flutter" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "stable-${{ env.FLUTTER_VERSION }}*" } | Select-Object -First 1
+            if ($found) { $flutterRoot = $found.FullName }
+          }
+          if (-not $flutterRoot -or -not (Test-Path "$flutterRoot\bin\flutter.bat")) {
+            Write-Host "Flutter no encontrado; clonando ${{ env.FLUTTER_VERSION }}"
+            $flutterRoot = "C:\flutter-dd"
+            git clone --depth 1 -b ${{ env.FLUTTER_VERSION }} https://github.com/flutter/flutter.git $flutterRoot
+          }
+          Write-Host "Flutter root: $flutterRoot"
+          $env:Path = "$flutterRoot\bin;$env:Path"
+          Add-Content -Path $env:GITHUB_PATH -Value "$flutterRoot\bin"
           flutter doctor -v
           flutter precache --windows
           Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
           # The `main` release is re-uploaded in place: a new engine needs its hash here.
           if ((Get-FileHash windows-x64-release.zip -Algorithm SHA256).Hash -ne 'ec8cabf36ee4ff24c8d98de25b00e70781eb03876265aee84d0fe554a110036e') { throw 'windows-x64-release.zip: SHA-256 mismatch' }
           Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
-          mv -Force windows-x64-release/*  C:/hostedtoolcache/windows/flutter/stable-${{ env.FLUTTER_VERSION }}-x64/bin/cache/artifacts/engine/windows-x64-release/
+          mv -Force windows-x64-release/*  "$flutterRoot/bin/cache/artifacts/engine/windows-x64-release/"
 
       - name: Patch flutter
         # x64 stays on Flutter 3.24.5, which needs the dropdown filter patch.
@@ -656,6 +670,7 @@ jobs:
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.
   build-for-windows-sciter:
+    if: false  # DanteDesk: desactivado
     name: ${{ matrix.job.target }} (${{ matrix.job.os }})
     needs: [validate-update-metadata-keys]
     runs-on: ${{ matrix.job.os }}
@@ -894,7 +909,7 @@ jobs:
             ./SignOutput/rustdesk-*.exe
 
   build-rustdesk-ios:
-    if: ${{ inputs.upload-artifact }}
+    if: false  # DanteDesk: desactivado
     name: build rustdesk ios ipa
     runs-on: ${{ matrix.job.os }}
     needs: [generate-bridge]
@@ -1029,6 +1044,7 @@ jobs:
 
 
   build-for-macOS:
+    if: false  # DanteDesk: desactivado
     name: ${{ matrix.job.target }}
     runs-on: ${{ matrix.job.os }}
     needs: [generate-bridge]
@@ -2609,7 +2625,7 @@ jobs:
   # the drm backend and libdrmtap, off until allow-drm-capture is on.
   # Built only when uploading (nightly, tags), as build-rustdesk-linux builds aarch64.
   build-rustdesk-linux-riscv64:
-    if: ${{ inputs.upload-artifact }}
+    if: false  # DanteDesk: desactivado
     needs: [generate-bridge]
     name: build rustdesk linux riscv64
     runs-on: ubuntu-24.04
@@ -2908,7 +2924,7 @@ jobs:
           path: ${{ env.DEB }}
 
   build-rustdesk-linux-sciter:
-    if: ${{ inputs.upload-artifact }}
+    if: false  # DanteDesk: desactivado
     needs: [validate-update-metadata-keys]
     runs-on: ${{ matrix.job.on }}
     name: build-rustdesk-linux-sciter ${{ matrix.job.target }}
@@ -3190,7 +3206,7 @@ jobs:
     name: Build appimage ${{ matrix.job.target }}
     needs: [build-rustdesk-linux]
     runs-on: ubuntu-22.04
-    if: ${{ inputs.upload-artifact }}
+    if: false  # DanteDesk: desactivado
     strategy:
       fail-fast: false
       matrix:
@@ -3258,7 +3274,7 @@ jobs:
       - build-rustdesk-linux
       - build-rustdesk-linux-sciter
     runs-on: ${{ matrix.job.on }}
-    if: ${{ inputs.upload-artifact }}
+    if: false  # DanteDesk: desactivado
     strategy:
       fail-fast: false
       matrix:
