@@ -10,3 +10,27 @@ jobs:
     with:
       upload-artifact: true
       upload-tag: "dantedesk"
+
+  renombrar:
+    name: Renombrar instaladores a dantedesk-*
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Renombrar archivos del release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p tmp
+          gh release view dantedesk -R "$REPO" --json assets -q '.assets[].name' | grep '^rustdesk' | while read -r n; do
+            new="dantedesk${n#rustdesk}"
+            echo "$n -> $new"
+            gh release download dantedesk -R "$REPO" -p "$n" -D tmp --clobber
+            mv "tmp/$n" "tmp/$new"
+            gh release upload dantedesk -R "$REPO" "tmp/$new" --clobber
+            gh release delete-asset dantedesk "$n" -R "$REPO" -y
+            rm -f "tmp/$new"
+          done
