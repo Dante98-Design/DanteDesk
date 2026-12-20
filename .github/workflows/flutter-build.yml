@@ -130,7 +130,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -141,6 +141,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Install Syft
         run: |
@@ -237,7 +238,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -248,6 +249,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -704,7 +706,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -715,6 +717,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Install LLVM and Clang
         uses: rustdesk-org/install-llvm-action-32bit@6aa7d9ad3df84dff01cd4596dd0fc880a7f47fce # no release tag; commit 2026-05-26
@@ -941,7 +944,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -952,6 +955,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -1084,7 +1088,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -1095,6 +1099,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Import the codesign cert
         if: env.MACOS_P12_BASE64 != null
@@ -1675,7 +1680,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -1686,6 +1691,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.
@@ -1990,7 +1996,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -2001,6 +2007,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -2175,7 +2182,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -2186,6 +2193,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
@@ -2648,7 +2656,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -2659,6 +2667,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
@@ -2968,7 +2977,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -2979,6 +2988,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Modify vcpkg.json for armv7
         if: matrix.job.vcpkg-triplet == 'arm-linux'
@@ -3220,7 +3230,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -3231,6 +3241,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -3309,7 +3320,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -3320,6 +3331,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -3385,7 +3397,7 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
-      - name: Configurar servidor DanteDesk
+      - name: Configurar servidor y marca DanteDesk
         shell: bash
         env:
           DD_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
@@ -3396,6 +3408,7 @@ jobs:
           perl -pi -e 's/^pub const RENDEZVOUS_SERVERS: .*$/pub const RENDEZVOUS_SERVERS: &[&str] = &["$ENV{DD_SERVER}"];/; s/^pub const RS_PUB_KEY: .*$/pub const RS_PUB_KEY: &str = "$ENV{DD_KEY}";/' "$f"
           grep -q "$DD_SERVER" "$f" || { echo "No se pudo aplicar el servidor"; exit 1; }
           echo "Servidor DanteDesk aplicado: $DD_SERVER"
+          bash dantedesk/apply-brand.sh
 
       - name: Prepare env
         run: |
